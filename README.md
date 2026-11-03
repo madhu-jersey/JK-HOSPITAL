@@ -33,6 +33,22 @@ The gallery keeps each photo's own shape. If you change a photo's orientation, u
 npx serve public
 ```
 
+## Deploy to Cloudflare Pages
+
+Workers & Pages → Create → Pages → connect `madhu-jersey/JK-HOSPITAL`, then:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | *(empty)* |
+| Build output directory | `public` |
+| Root directory | *(empty)* |
+
+Only `public/` is published, so the large originals in `ASSETS/` are never uploaded. Caching and security
+headers come from `public/_headers`; `public/404.html` is served for unknown paths. Every push to `main`
+redeploys the site.
+
 ## Deploy to Vercel
 
 Import the folder as a project (Framework preset: **Other**, no build command). `vercel.json` serves `public/`;
