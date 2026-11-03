@@ -4,12 +4,12 @@
 window.JK_I18N = {
   meta: {
     en: {
-      title: "J.K Hospital Tanuku | 24/7 Emergency, Chest Care & Laparoscopic Surgery",
-      description: "J.K Hospital, Tanuku (Regd. No. 493/18/2015): 24-hour emergency and critical care, chest and lung specialist, general and laparoscopic surgery, ICU, 24-hour lab and cashless insurance. Call 08819-222929."
+      title: "J.K Hospital Tanuku | 24/7 Emergency & Specialist Care",
+      description: "J.K Hospital, Tanuku: 24-hour emergency and ICU, chest and lung specialist, general and laparoscopic surgery, and cashless insurance. Call 08819-222929."
     },
     te: {
-      title: "J.K హాస్పటల్ తణుకు | 24/7 అత్యవసర వైద్యం, ఛాతి వైద్యం & లాప్రోస్కోపిక్ సర్జరీ",
-      description: "J.K హాస్పటల్, తణుకు (రిజి. నం. 493/18/2015): 24 గంటల అత్యవసర & క్రిటికల్ కేర్, ఛాతి & ఊపిరితిత్తుల నిపుణులు, జనరల్ & లాప్రోస్కోపిక్ సర్జరీ, ICU, 24 గంటల ల్యాబ్, క్యాష్‌లెస్ ఇన్సూరెన్స్. కాల్: 08819-222929."
+      title: "J.K హాస్పటల్ తణుకు | 24/7 అత్యవసర వైద్యం",
+      description: "J.K హాస్పటల్, తణుకు: 24 గంటల అత్యవసర వైద్యం & ICU, ఛాతి & ఊపిరితిత్తుల నిపుణులు, జనరల్ & లాప్రోస్కోపిక్ సర్జరీ, క్యాష్‌లెస్ ఇన్సూరెన్స్. కాల్: 08819-222929."
     }
   },
 

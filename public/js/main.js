@@ -225,6 +225,7 @@
     var items = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
     var lbImg = document.createElement("img");
     lbImg.decoding = "async";
+    lbImg.alt = "";
     lightbox.insertBefore(lbImg, lightbox.querySelector(".lightbox-count"));
     var lbCount = lightbox.querySelector(".lightbox-count");
     var index = 0;
