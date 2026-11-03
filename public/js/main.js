@@ -143,6 +143,18 @@
       }, { rootMargin: "0px 0px -40% 0px" }).observe(hero);
     }
 
+    /* floating call button steps aside while the hero buttons or the contact card's call button are on screen */
+    var fab = document.querySelector(".fab-call");
+    var fabTargets = [document.querySelector(".hero-ctas"), document.querySelector(".contact-head")].filter(Boolean);
+    if (fab && fabTargets.length) {
+      var fabSeen = new Set();
+      var fabIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) fabSeen.add(e.target); else fabSeen.delete(e.target); });
+        document.documentElement.classList.toggle("fab-away", fabSeen.size > 0);
+      });
+      fabTargets.forEach(function (t) { fabIO.observe(t); });
+    }
+
     var sectionIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;

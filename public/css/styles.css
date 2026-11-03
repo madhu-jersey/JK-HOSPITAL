@@ -949,3 +949,52 @@ html[lang="te"] .btn { line-height: 1.45; }
   /* the hero photo is on the first screen on phones: show it straight away */
   .js .hero-anim--visual { animation: none; }
 }
+
+/* ---------- Phones: final alignment pass ---------- */
+.fab-call { transition: background-color var(--t-fast) var(--ease), transform .45s var(--ease), opacity .35s var(--ease), visibility .45s; }
+html.fab-away .fab-call { opacity: 0; visibility: hidden; transform: translateY(24px) scale(.92); pointer-events: none; }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+@media (max-width: 767px) {
+  /* one call button on phones: the floating one; the brand name gets the room back */
+  .header-call { display: none; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-name { font-size: 1.05rem; }
+
+  /* services: icon sits beside the title, the rest runs full width */
+  .service-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .service-card > * { grid-column: 1 / -1; }
+  .service-card > .sc-top { grid-column: 1; margin: 0; }
+  .service-card > h3 { grid-column: 2; }
+  .service-card > p { margin-top: 14px; }
+  .sc-ic { width: 46px; height: 46px; border-radius: 13px; }
+  .service-card--emergency .tag-247 { position: absolute; top: 20px; right: 20px; }
+  .service-card--emergency > h3 { padding-right: 60px; }
+
+  /* doctors: photo fills the column, cropped square on the face */
+  .doctor-photo { max-width: none; }
+  .doctor-photo-card { aspect-ratio: 1 / 1; }
+  .doctor-photo-card img { object-position: 50% 14%; }
+  .doctor-name { font-size: 1.85rem; }
+
+  /* reviews: wider cards, names on one or two lines, icon-only Google link */
+  .review-card { flex-basis: 88%; padding: 22px; }
+  .review-foot { gap: 12px; }
+  .reviewer { flex: 1; min-width: 0; }
+  .g-link { margin-left: 0; justify-content: center; width: 44px; font-size: 0; color: var(--muted); }
+  .g-link .ic { width: 18px; height: 18px; }
+
+  /* footer: the contact section just above already has the call and directions buttons */
+  .footer-btns { display: none; }
+  .to-top { right: 20px; }
+}
+@media (max-width: 380px) {
+  .brand-text { display: flex; }
+}
+@media (max-width: 340px) {
+  .brand-text { display: none; }
+}
+@media (max-width: 767px) {
+  .to-top { transition: opacity .35s var(--ease), transform .45s var(--ease), visibility .35s, color var(--t-fast); }
+  html.fab-away .to-top.show { transform: translateY(64px); }
+}
