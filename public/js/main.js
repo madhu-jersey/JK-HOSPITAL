@@ -320,6 +320,16 @@
       dotsWrap.appendChild(b);
       return b;
     });
+    /* previous / next arrows either side of the dots */
+    [["prev", "Previous review", -1], ["next", "Next review", 1]].forEach(function (a) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "carousel-arrow carousel-" + a[0];
+      b.setAttribute("aria-label", a[1]);
+      b.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>';
+      b.addEventListener("click", function () { go((current + a[2] + cards.length) % cards.length); pausedUntil = Date.now() + 10000; });
+      if (a[2] < 0) dotsWrap.insertBefore(b, dotsWrap.firstChild); else dotsWrap.appendChild(b);
+    });
     function paint() { dots.forEach(function (d, i) { d.setAttribute("aria-current", String(i === current)); }); }
     function go(i) { track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduceMotion.matches ? "auto" : "smooth" }); }
 
