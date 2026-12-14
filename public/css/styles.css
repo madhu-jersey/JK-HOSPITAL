@@ -400,8 +400,15 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
 .partners-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
 .partners-head h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); color: var(--navy); letter-spacing: -.015em; }
 .partners-head p { color: #4A5870; font-size: var(--fs-sm); }
-.partner-list { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 12px; }
-.partner-list li { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 12px; background: #fff; border: 1px solid var(--ice-2); border-radius: var(--r-sm); font-weight: 700; color: var(--navy); line-height: 1.3; }
+/* names run A to Z down each column */
+.partner-groups { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.partner-group { padding: 20px 24px 14px; background: #fff; border: 1px solid var(--ice-2); border-radius: var(--r-md); }
+.partner-group h4 { padding-bottom: 12px; border-bottom: 2px solid var(--blue); font-size: var(--fs-h4); font-weight: 700; line-height: 1.4; color: var(--blue); }
+.partner-list { display: grid; grid-auto-flow: column; column-gap: 32px; }
+.partner-list--ins { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(11, auto); }
+.partner-list--tpa { grid-template-rows: repeat(10, auto); }
+.partner-list li { display: flex; align-items: center; min-height: 42px; padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 600; color: var(--navy); line-height: 1.35; }
+.partner-list--ins li:nth-child(11n), .partner-list--tpa li:last-child { border-bottom: 0; }
 
 /* ---------- Timings ---------- */
 .timing-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: stretch; }
@@ -685,7 +692,6 @@ html.lang-fading [data-i18n] { opacity: 0 !important; }
 .sq-ic { width: 48px; height: 48px; border-radius: 14px; }
 .sq-ic .ic { width: 22px; height: 22px; }
 .partners { margin-top: 36px; padding: clamp(22px, 3vw, 30px); }
-.partner-list li { min-height: 56px; }
 
 .hours-head, .contact-head { padding: 22px 28px; }
 .hours-body { padding: 18px 28px 22px; }
@@ -751,7 +757,6 @@ html[lang="te"] .btn { line-height: 1.45; }
 }
 @media (max-width: 1100px) {
   .service-grid { grid-template-columns: repeat(2, 1fr); }
-  .partner-list { grid-template-columns: repeat(3, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 960px) {
@@ -796,7 +801,6 @@ html[lang="te"] .btn { line-height: 1.45; }
   .stat-num { padding-right: 16px; }
   .service-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .service-card { padding: 24px; }
-  .partner-list { grid-template-columns: 1fr 1fr; }
   .about-stats > div { grid-template-columns: 96px 1fr; }
   .about-stats dt { font-size: 2.3rem; }
   .doctor-photo-frame { inset: 14px -10px -14px 10px; }
@@ -899,8 +903,6 @@ html[lang="te"] .btn { line-height: 1.45; }
   .pillars h3 { font-size: 1.05rem; line-height: 1.35; }
   .partners { padding: 18px; margin-top: 24px; }
   .partners-head { margin-bottom: 14px; }
-  .partner-list { gap: 8px; }
-  .partner-list li { min-height: 48px; font-size: .9rem; }
 
   /* timings */
   .hours-head h3 { font-size: 1.5rem; }
@@ -1050,4 +1052,19 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 @media (max-width: 767px) {
   .rating-card .btn { justify-self: stretch; }
+}
+
+/* ---------- Insurance partners: groups stack on tablets and phones ---------- */
+@media (max-width: 960px) {
+  .partner-groups { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .partner-list--tpa { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
+  .partner-list--tpa li:nth-child(5n) { border-bottom: 0; }
+}
+@media (max-width: 767px) {
+  .partners { padding: 18px 12px 12px; }
+  .partners-head { padding: 0 6px; }
+  .partners-head h3 { line-height: 1.3; }
+  .partner-group { padding: 16px 16px 8px; border-radius: 16px; }
+  .partner-list { column-gap: 18px; }
+  .partner-list li { font-size: .9rem; }
 }
